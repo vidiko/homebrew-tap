@@ -26,16 +26,15 @@ SPDX-License-Identifier: EUPL-1.2
 
   **Homebrew formulae for VMAFx and the tools Vidiko builds on it.**
 
-  *No formula yet; the first arrives with the first final VMAFx release.*
+  *[Formula/](Formula/) holds the formula of the latest published VMAFx release.*
 
 </div>
 
 homebrew-tap is the Homebrew tap of the Vidiko organisation for VMAFx, the
 perceptual video quality library and toolkit, and the tools Vidiko builds on
-it. Once the first formula pull request merges, install it with
-`brew install Vidiko/tap/vmafx`. The VMAFx release job writes the formula;
+it. Install VMAFx with `brew install Vidiko/tap/vmafx`. The VMAFx release job writes the formula;
 it is not edited by hand
-([ADR-3387](https://github.com/VMAFx/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)).
+([ADR-3387](https://github.com/vidiko/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)).
 
 A Homebrew *tap* is a Git repository of formulae that `brew tap` adds next to
 the core formulae. Homebrew requires the repository name `homebrew-<name>`;
@@ -53,9 +52,9 @@ Homebrew's own term from its beer-brewing vocabulary. Pronunciation is
 
 | Aspect | How the tap handles it |
 | :--- | :--- |
-| Generated formula | VMAFx generates the formula from its distribution manifest; it is not edited by hand ([ADR-3317](https://github.com/VMAFx/vmafx/blob/master/docs/adr/3317-distribution-manifest.md), [ADR-3387](https://github.com/VMAFx/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)). |
-| Pull requests and checks | The publisher opens a pull request, and the tap requires Verification gate, Docs build and REUSE lint checks ([ADR-3387](https://github.com/VMAFx/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md), [ruleset](.github/rulesets/main.json)). |
-| Final releases | The publisher runs for final versions; release candidates are not published to the tap ([ADR-3387](https://github.com/VMAFx/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)). |
+| Generated formula | VMAFx generates the formula from its distribution manifest; it is not edited by hand ([ADR-3317](https://github.com/vidiko/vmafx/blob/master/docs/adr/3317-distribution-manifest.md), [ADR-3387](https://github.com/vidiko/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)). |
+| Pull requests and checks | The publisher opens a pull request, and the tap requires Verification gate, Docs build and REUSE lint checks ([ADR-3387](https://github.com/vidiko/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md), [ruleset](.github/rulesets/main.json)). |
+| Final releases | The publisher runs for final versions; release candidates are not published to the tap ([ADR-3387](https://github.com/vidiko/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)). |
 | Licence and REUSE | The tap is licensed under EUPL-1.2 and records file licence information using REUSE ([LICENSE](LICENSE), [REUSE.toml](REUSE.toml)). |
 
 ## 🚀 Get started
@@ -65,14 +64,14 @@ brew tap Vidiko/tap
 brew install Vidiko/tap/vmafx
 ```
 
-There is no formula yet ([Formula/](Formula/)); installation fails until the
-first final VMAFx release's formula pull request merges
-([ADR-3387](https://github.com/VMAFx/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)).
+The formula in [Formula/](Formula/) builds the release from source. A new
+release becomes installable when its formula pull request merges
+([ADR-3387](https://github.com/vidiko/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)).
 
 ## 🧩 At a glance
 
 The VMAFx release job proposes a generated formula for the tap's checks and
-merge ([ADR-3387](https://github.com/VMAFx/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)).
+merge ([ADR-3387](https://github.com/vidiko/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)).
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'ui-sans-serif, Segoe UI, Helvetica, Arial, sans-serif', 'fontSize': '15px', 'primaryColor': '#111a35', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#3b82f6', 'lineColor': '#3b82f6', 'edgeLabelBackground': '#111a35', 'tertiaryColor': '#0b1020'}}}%%
@@ -105,14 +104,14 @@ flowchart TD
 | [Decision records](docs/adr/README.md) | Where the tap's architectural decisions are indexed. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute and verify changes. |
 | [SECURITY.md](SECURITY.md) | How to report a vulnerability. |
-| [VMAFx ADR-3387](https://github.com/VMAFx/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md) | How a release publishes a formula pull request. |
-| [VMAFx ADR-3317](https://github.com/VMAFx/vmafx/blob/master/docs/adr/3317-distribution-manifest.md) | How the distribution manifest generates the formula. |
+| [VMAFx ADR-3387](https://github.com/vidiko/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md) | How a release publishes a formula pull request. |
+| [VMAFx ADR-3317](https://github.com/vidiko/vmafx/blob/master/docs/adr/3317-distribution-manifest.md) | How the distribution manifest generates the formula. |
 | [Homebrew Taps](https://docs.brew.sh/Taps) | How taps are named and added. |
 
 ## 🤝 Contribute
 
 Formulae are generated; fixes belong in the VMAFx manifest or generator
-([ADR-3317](https://github.com/VMAFx/vmafx/blob/master/docs/adr/3317-distribution-manifest.md)).
+([ADR-3317](https://github.com/vidiko/vmafx/blob/master/docs/adr/3317-distribution-manifest.md)).
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and the agent rules in
 [AGENTS.md](AGENTS.md). Run the same gate as CI before contributing:
 
@@ -132,12 +131,12 @@ each non-merge commit of a pull request
 
 ## 📈 Roadmap and releases
 
-- The first formula is planned for the first final VMAFx release; it becomes
-  installable after its pull request merges.
+- Each final VMAFx release proposes its formula; it becomes installable after
+  its pull request merges.
 - Release candidates are not published to the tap.
 - The tap has no releases of its own; the formula version is the VMAFx version.
 
-The publication process is described in [ADR-3387](https://github.com/VMAFx/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md).
+The publication process is described in [ADR-3387](https://github.com/vidiko/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md).
 
 ## Upstream and licence
 

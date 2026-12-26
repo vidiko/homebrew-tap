@@ -13,8 +13,8 @@ brew tap Vidiko/tap
 brew install Vidiko/tap/vmafx
 ```
 
-There is no formula yet; the install command will work after the first final
-VMAFx release's formula pull request merges
+The formula builds the release from source. A new release becomes installable
+when its formula pull request merges
 ([ADR-3387][adr-3387]).
 
 ## How a formula arrives
@@ -44,4 +44,4 @@ vocabulary. Pronunciation is **HOME-brew tap** (/ˈhoʊm.bruː tæp/).
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Contribution and verification. |
 | [decision records](adr/README.md) | The tap's architectural decisions. |
 
-[adr-3387]: https://github.com/VMAFx/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md
+[adr-3387]: https://github.com/vidiko/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md
