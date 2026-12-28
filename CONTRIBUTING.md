@@ -4,6 +4,8 @@ Thank you for contributing! This repository adheres strictly to the
 **High-Integrity Systems Standard (HISS)** and modernized **NASA JPL
 Power-of-10** rules.
 
+Sign each commit with `git commit -S -s`. The lowercase `-s` adds the `Signed-off-by` trailer required by the [verification workflow](.github/workflows/ci.yml). The uppercase `-S` signs the commit with your configured key.
+
 ## Core Directives & Verification
 
 All changes must pass local verification before submitting:
