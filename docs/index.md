@@ -2,20 +2,23 @@
 description: "Homebrew tap of the Vidiko organisation: formulae for VMAFx."
 ---
 
-# homebrew-tap
+# Vidiko Homebrew tap
 
-The Homebrew tap of the Vidiko organisation holds formulae for VMAFx, the
-perceptual video quality library and toolkit, and the tools Vidiko builds on
-it ([README](../README.md)).
+This [Homebrew](https://brew.sh/) tap packages [VMAFx](https://github.com/vidiko/vmafx), a toolkit for measuring perceptual video quality.
+
+## Install VMAFx
+
+Check the [formula directory](https://github.com/vidiko/homebrew-tap/tree/main/Formula) for `vmafx.rb`. If it is missing, use the [VMAFx release downloads](https://github.com/vidiko/vmafx/releases/latest). A release can be available there before its formula reaches the tap.
+
+Once the formula is listed, run the following commands.
 
 ```sh
-brew tap Vidiko/tap
-brew install Vidiko/tap/vmafx
+brew tap vidiko/tap
+brew install vidiko/tap/vmafx
+vmafx --version
 ```
 
-The formula builds the release from source. A new release becomes installable
-when its formula pull request merges
-([ADR-3387][adr-3387]).
+Use `vmafx` to run the toolkit. The [formula generator](https://github.com/vidiko/vmafx/blob/master/scripts/release/distribution.py) keeps the library and headers separate so the installation can coexist with the `libvmaf` that FFmpeg uses.
 
 ## How a formula arrives
 
