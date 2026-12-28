@@ -35,7 +35,7 @@ The VMAFx release job turns its [distribution manifest](https://github.com/vidik
 - [Installation guide](https://vidiko.github.io/homebrew-tap/)
 - [How the publisher works](https://github.com/vidiko/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)
 - [Project decisions](docs/adr/README.md)
-- [Contribute or verify changes](CONTRIBUTING.md)
+- [Contribute or verify changes](CONTRIBUTING.md). Use `git commit -S -s` to sign each commit and add the `Signed-off-by` trailer that CI checks.
 
 A [tap](https://docs.brew.sh/Taps) is a Git repository of Homebrew packages. The name comes from beer brewing. Homebrew drops the `homebrew-` prefix from `vidiko/homebrew-tap`, giving the short name `vidiko/tap`. Pronounce it **HOME-brew tap**.
 
