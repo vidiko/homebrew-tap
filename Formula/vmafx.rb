@@ -19,6 +19,9 @@ class Vmafx < Formula
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
+  depends_on "pkgconf" => :build
+  depends_on "zimg"
+  uses_from_macos "vim" => :build # xxd embeds the built-in models
 
   on_intel do
     depends_on "nasm" => :build
@@ -32,12 +35,21 @@ class Vmafx < Formula
       "-Denable_metal=disabled",
       "-Denable_dnn=disabled",
     ]
-    system "meson", "setup", "build", "core", *args, *std_meson_args
+    # libexec keeps `vmaf`, the library and its headers clear of homebrew-core's libvmaf.
+    lib_rpath = rpath(source: libexec/"bin", target: libexec/"lib")
+    ENV.append "LDFLAGS", "-Wl,-rpath,#{lib_rpath}"
+    system "meson", "setup", "build", "core", *args, *std_meson_args,
+           "--prefix=#{libexec}", "--libdir=#{libexec}/lib"
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
+    bin.install_symlink libexec/"bin/vmafx", libexec/"bin/vmaf-perShot", libexec/"bin/vmaf_roi"
   end
 
   test do
-    assert_equal version.to_s, shell_output("#{bin}/vmaf --version 2>&1").strip
+    assert_match(/^VMAFX #{Regexp.escape(version.to_s)} /, shell_output("#{bin}/vmafx --version 2>&1"))
+    frame = "FRAME\n" + ("\x80" * (320 * 180 * 3 / 2))
+    (testpath/"clip.y4m").binwrite "YUV4MPEG2 W320 H180 F25:1 Ip A1:1 C420jpeg\n" + (frame * 2)
+    system bin/"vmafx", "-r", "clip.y4m", "-d", "clip.y4m", "--json", "-o", "score.json"
+    assert_match '"vmaf"', (testpath/"score.json").read
   end
 end
