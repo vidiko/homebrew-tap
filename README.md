@@ -6,7 +6,7 @@ SPDX-License-Identifier: EUPL-1.2
 
 # Vidiko Homebrew tap
 
-Install VMAFx, which tells you how good a compressed video looks compared with the original, with Homebrew on macOS or Linux.
+Use Homebrew on macOS or Linux to install VMAFx and compare a compressed video with its original.
 
 [![Verification gate](https://img.shields.io/github/actions/workflow/status/vidiko/homebrew-tap/ci.yml?branch=main&event=push&style=for-the-badge&labelColor=111a35&label=Verification%20gate)](https://github.com/vidiko/homebrew-tap/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/github/actions/workflow/status/vidiko/homebrew-tap/pages.yml?branch=main&event=push&style=for-the-badge&labelColor=111a35&label=Docs)](https://github.com/vidiko/homebrew-tap/actions/workflows/pages.yml)
@@ -14,7 +14,7 @@ Install VMAFx, which tells you how good a compressed video looks compared with t
 
 <img src="docs/assets/homebrew-tap-readme-banner.svg" alt="homebrew-tap: Homebrew formulae for VMAFx" height="120" />
 
-This is for you if you encode video and want to know how much quality you lost, without building the tool by hand. [VMAFx](https://github.com/vidiko/vmafx) compares two clips and prints a score from 0 to 100; higher means closer to the original.
+[Installation guide](https://vidiko.github.io/homebrew-tap/#install-vmafx) · [VMAFx downloads](https://github.com/vidiko/vmafx/releases/latest)
 
 ## Install VMAFx
 
@@ -32,13 +32,14 @@ To score a clip, put the original after `-r` and the compressed copy after `-d`:
 vmafx -r original.y4m -d compressed.y4m
 ```
 
+[VMAFx](https://github.com/vidiko/vmafx) compares the clips and prints a score from 0 to 100. A higher score means the compressed copy looks closer to the original.
+
 The formula installs the latest final VMAFx release that has been merged into this tap. It runs on the processor only; for graphics card builds, see the [VMAFx install guide](https://github.com/vidiko/vmafx/blob/master/docs/getting-started/index.md). FFmpeg from Homebrew brings its own `libvmaf`, and both can stay installed side by side.
 
 ## How releases reach the tap
 
 Each final VMAFx release opens a pull request here with the new formula. You can install that version once the checks pass and the pull request is merged. Until then, the [VMAFx release page](https://github.com/vidiko/vmafx/releases/latest) has the downloads. Release candidates stay out of the tap.
 
-- [Installation guide](https://vidiko.github.io/homebrew-tap/)
 - [How the publisher works](https://github.com/vidiko/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)
 - [Project decisions](docs/adr/README.md)
 - [Contribute or verify changes](CONTRIBUTING.md). Use `git commit -S -s` to sign each commit and add the `Signed-off-by` trailer that CI checks.
