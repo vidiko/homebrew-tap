@@ -10,8 +10,8 @@ site_name: "homebrew-tap"
 # navigation.instant, which reads that sitemap, falls back to full page loads.
 site_url: !ENV DOCS_SITE_URL
 site_description: >-
-  Homebrew tap of the Vidiko organisation: formulae for VMAFx and the tools
-  built on it
+  Install VMAFx, which tells you how good a compressed video looks compared
+  with the original, with Homebrew on macOS or Linux.
 site_author: "Vidiko"
 repo_url: "https://github.com/vidiko/homebrew-tap"
 repo_name: "vidiko/homebrew-tap"

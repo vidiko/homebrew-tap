@@ -6,19 +6,17 @@ SPDX-License-Identifier: EUPL-1.2
 
 # Vidiko Homebrew tap
 
-This [Homebrew](https://brew.sh/) tap packages [VMAFx](https://github.com/vidiko/vmafx), a toolkit for measuring perceptual video quality.
+Install VMAFx, which tells you how good a compressed video looks compared with the original, with Homebrew on macOS or Linux.
 
 [![Verification gate](https://img.shields.io/github/actions/workflow/status/vidiko/homebrew-tap/ci.yml?branch=main&event=push&style=for-the-badge&labelColor=111a35&label=Verification%20gate)](https://github.com/vidiko/homebrew-tap/actions/workflows/ci.yml)
-[![REUSE](https://img.shields.io/github/actions/workflow/status/vidiko/homebrew-tap/reuse.yml?branch=main&event=push&style=for-the-badge&labelColor=111a35&label=REUSE)](https://github.com/vidiko/homebrew-tap/actions/workflows/reuse.yml)
 [![Docs](https://img.shields.io/github/actions/workflow/status/vidiko/homebrew-tap/pages.yml?branch=main&event=push&style=for-the-badge&labelColor=111a35&label=Docs)](https://github.com/vidiko/homebrew-tap/actions/workflows/pages.yml)
+[![License](https://img.shields.io/badge/License-EUPL--1.2-3b82f6?style=for-the-badge&labelColor=111a35)](LICENSE)
 
 <img src="docs/assets/homebrew-tap-readme-banner.svg" alt="homebrew-tap: Homebrew formulae for VMAFx" height="120" />
 
+This is for you if you encode video and want to know how much quality you lost, without building the tool by hand. [VMAFx](https://github.com/vidiko/vmafx) compares two clips and prints a score from 0 to 100; higher means closer to the original.
+
 ## Install VMAFx
-
-Check the [formula directory](https://github.com/vidiko/homebrew-tap/tree/main/Formula) for `vmafx.rb`. If it is missing, use the [VMAFx release downloads](https://github.com/vidiko/vmafx/releases/latest). A release can be available there before its formula reaches the tap.
-
-Once the formula is listed, run the following commands.
 
 ```sh
 brew tap vidiko/tap
@@ -26,18 +24,24 @@ brew install vidiko/tap/vmafx
 vmafx --version
 ```
 
-Use `vmafx` to run the toolkit. The [formula generator](https://github.com/vidiko/vmafx/blob/master/scripts/release/distribution.py) keeps the library and headers separate so the installation can coexist with the `libvmaf` that FFmpeg uses.
+The last command prints the installed version. Homebrew builds VMAFx on your machine, so the install takes a few minutes.
+
+To score a clip, put the original after `-r` and the compressed copy after `-d`:
+
+```sh
+vmafx -r original.y4m -d compressed.y4m
+```
+
+The formula installs the latest final VMAFx release that has been merged into this tap. It runs on the processor only; for graphics card builds, see the [VMAFx install guide](https://github.com/vidiko/vmafx/blob/master/docs/getting-started/index.md). FFmpeg from Homebrew brings its own `libvmaf`, and both can stay installed side by side.
 
 ## How releases reach the tap
 
-The VMAFx release job turns its [distribution manifest](https://github.com/vidiko/vmafx/blob/master/packaging/manifest.toml) into a formula and opens a pull request here. The version becomes available through Homebrew when the checks pass and the pull request merges. Release candidates stay out of the tap.
+Each final VMAFx release opens a pull request here with the new formula. You can install that version once the checks pass and the pull request is merged. Until then, the [VMAFx release page](https://github.com/vidiko/vmafx/releases/latest) has the downloads. Release candidates stay out of the tap.
 
 - [Installation guide](https://vidiko.github.io/homebrew-tap/)
 - [How the publisher works](https://github.com/vidiko/vmafx/blob/master/docs/adr/3387-homebrew-tap-publish.md)
 - [Project decisions](docs/adr/README.md)
 - [Contribute or verify changes](CONTRIBUTING.md). Use `git commit -S -s` to sign each commit and add the `Signed-off-by` trailer that CI checks.
-
-A [tap](https://docs.brew.sh/Taps) is a Git repository of Homebrew packages. The name comes from beer brewing. Homebrew drops the `homebrew-` prefix from `vidiko/homebrew-tap`, giving the short name `vidiko/tap`. Pronounce it **HOME-brew tap**.
 
 ## 💖 Support
 
@@ -45,10 +49,10 @@ A [tap](https://docs.brew.sh/Taps) is a Git repository of Homebrew packages. The
 - **Questions and bugs**: open an issue on [GitHub Issues](https://github.com/vidiko/homebrew-tap/issues).
 - **Sponsorship**: support the project through [GitHub Sponsors](https://github.com/sponsors/lusoris) or [Ko-fi](https://ko-fi.com/lusoris).
 
+[![REUSE](https://img.shields.io/github/actions/workflow/status/vidiko/homebrew-tap/reuse.yml?branch=main&event=push&style=for-the-badge&labelColor=111a35&label=REUSE)](https://github.com/vidiko/homebrew-tap/actions/workflows/reuse.yml)
 [![Security policy](https://img.shields.io/badge/Security-Policy-3b82f6?style=for-the-badge&labelColor=111a35)](SECURITY.md)
 [![HISS-21](https://img.shields.io/badge/Standards-HISS--21-06b6d4?style=for-the-badge&logo=nasa&labelColor=111a35)](AGENTS.md)
 [![Conventional Commits](https://img.shields.io/badge/Commits-Conventional-8b5cf6?style=for-the-badge&logo=conventionalcommits&logoColor=white&labelColor=111a35)](CONTRIBUTING.md)
-[![License](https://img.shields.io/badge/License-EUPL--1.2-3b82f6?style=for-the-badge&labelColor=111a35)](LICENSE)
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-8b5cf6?style=for-the-badge&logo=githubsponsors&logoColor=white&labelColor=111a35)](https://github.com/sponsors/lusoris)
 [![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-8b5cf6?style=for-the-badge&logo=kofi&logoColor=white&labelColor=111a35)](https://ko-fi.com/lusoris)
 
@@ -62,6 +66,10 @@ homebrew-tap is licensed under the European Union Public Licence 1.2
 ([LICENSE](LICENSE)), the licence of VMAFx's own code. Licence and copyright
 information for every file follows the [REUSE](https://reuse.software)
 specification ([REUSE.toml](REUSE.toml), [LICENSES/](LICENSES/)).
+
+## The name
+
+A [tap](https://docs.brew.sh/Taps) is a Git repository of Homebrew packages; the word comes from beer brewing. Homebrew drops the `homebrew-` prefix from `vidiko/homebrew-tap`, giving the short name `vidiko/tap`. Pronounce it **HOME-brew tap**.
 
 ## Standards & Governance
 
