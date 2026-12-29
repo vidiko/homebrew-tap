@@ -1,16 +1,18 @@
 ---
-description: "Homebrew tap of the Vidiko organisation: formulae for VMAFx."
+description: "Install VMAFx with Homebrew on macOS or Linux."
 ---
 
 # Vidiko Homebrew tap
 
-This [Homebrew](https://brew.sh/) tap packages [VMAFx](https://github.com/vidiko/vmafx), a toolkit for measuring perceptual video quality.
+Install VMAFx, which tells you how good a compressed video looks compared with
+the original, with Homebrew on macOS or Linux.
+
+This is for you if you encode video and want to know how much quality you lost,
+without building the tool by hand. [VMAFx](https://github.com/vidiko/vmafx)
+compares two clips and prints a score from 0 to 100; higher means closer to the
+original.
 
 ## Install VMAFx
-
-Check the [formula directory](https://github.com/vidiko/homebrew-tap/tree/main/Formula) for `vmafx.rb`. If it is missing, use the [VMAFx release downloads](https://github.com/vidiko/vmafx/releases/latest). A release can be available there before its formula reaches the tap.
-
-Once the formula is listed, run the following commands.
 
 ```sh
 brew tap vidiko/tap
@@ -18,7 +20,21 @@ brew install vidiko/tap/vmafx
 vmafx --version
 ```
 
-Use `vmafx` to run the toolkit. The [formula generator](https://github.com/vidiko/vmafx/blob/master/scripts/release/distribution.py) keeps the library and headers separate so the installation can coexist with the `libvmaf` that FFmpeg uses.
+The last command prints the installed version. Homebrew builds VMAFx on your
+machine, so the install takes a few minutes.
+
+To score a clip, put the original after `-r` and the compressed copy after `-d`:
+
+```sh
+vmafx -r original.y4m -d compressed.y4m
+```
+
+The formula installs the latest final VMAFx release that has been merged into
+this tap. It runs on the processor only; for graphics card builds, see the
+[VMAFx install
+guide](https://github.com/vidiko/vmafx/blob/master/docs/getting-started/index.md).
+FFmpeg from Homebrew brings its own `libvmaf`, and both can stay installed side
+by side.
 
 ## How a formula arrives
 
@@ -35,9 +51,9 @@ the core formulae. Homebrew requires the repository name `homebrew-<name>`;
 `brew` addresses this one as `Vidiko/tap`
 ([Homebrew Taps](https://docs.brew.sh/Taps)).
 
-Vidiko is the organisation that succeeds VMAFx; new project repositories are
-created under it. *Tap* is Homebrew's own term from its beer-brewing
-vocabulary. Pronunciation is **HOME-brew tap** (/ˈhoʊm.bruː tæp/).
+Vidiko is the organisation that develops VMAFx. *Tap* is Homebrew's own term
+from its beer-brewing vocabulary. Pronunciation is **HOME-brew tap**
+(/ˈhoʊm.bruː tæp/).
 
 ## Where to go next
 
