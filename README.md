@@ -14,7 +14,7 @@ Use Homebrew on macOS or Linux to install VMAFx and compare a compressed video w
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/assets/readme-phone.png">
-  <img src="docs/assets/readme.png" width="100%" alt="A copper brewing kettle, a cask and a tap">
+  <img src="docs/assets/readme.png" width="100%" alt="homebrew-tap — fresh from the tap. A copper brewing kettle, a cask and a tap.">
 </picture>
 
 [Installation guide](https://vidiko.github.io/homebrew-tap/#install-vmafx) · [VMAFx downloads](https://github.com/vidiko/vmafx/releases/latest)
