@@ -12,7 +12,10 @@ Use Homebrew on macOS or Linux to install VMAFx and compare a compressed video w
 [![Docs](https://img.shields.io/github/actions/workflow/status/vidiko/homebrew-tap/pages.yml?branch=main&event=push&style=for-the-badge&labelColor=111a35&label=Docs)](https://github.com/vidiko/homebrew-tap/actions/workflows/pages.yml)
 [![License](https://img.shields.io/badge/License-EUPL--1.2-3b82f6?style=for-the-badge&labelColor=111a35)](LICENSE)
 
-<img src="docs/assets/homebrew-tap-readme-banner.svg" alt="homebrew-tap: Homebrew formulae for VMAFx" height="120" />
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/readme-phone.png">
+  <img src="docs/assets/readme.png" width="100%" alt="A copper brewing kettle, a cask and a tap">
+</picture>
 
 [Installation guide](https://vidiko.github.io/homebrew-tap/#install-vmafx) · [VMAFx downloads](https://github.com/vidiko/vmafx/releases/latest)
 
